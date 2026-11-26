@@ -34,7 +34,7 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.treesitter.start()                                    -- highlighting
     vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'     -- folds
     --vim.wo.foldmethod = 'expr'
-    vim.bo.indentexpr = 'v:lua.require"nvim-treesitter".indentexpr()' -- indentation
+    --vim.bo.indentexpr = 'v:lua.require"nvim-treesitter".indentexpr()' -- indentation
   end,
 })
 

@@ -1,6 +1,6 @@
 -- ~/.config/nvim/lua/davis/plugins/colorschemes.lua
 local default_color = "gruvbox"
-local default_bg = "dark"
+local default_bg = "light"
 
 ColorMyPencils = function(opts)
 
@@ -9,15 +9,16 @@ ColorMyPencils = function(opts)
     local bg = opts.bg or default_bg
     local color = opts.color or default_color
 
-    vim.cmd.colorscheme(color)
     vim.o.background = bg
+    vim.cmd.colorscheme(color)
 
     vim.api.nvim_set_hl(0, "CursorLine", {  bold = true })
-   
+--[[   
     vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
     vim.api.nvim_set_hl(0, "Identifier", { bg = "none" })
     vim.api.nvim_set_hl(0, "Variable", { bg = "none" })
+    ]]
     
 end
 
@@ -74,7 +75,7 @@ return {
                 palette_overrides = {},
                 overrides = {},
                 dim_inactive = false,
-                transparent_mode = true,
+--                transparent_mode = true,
             })
         end,
     },

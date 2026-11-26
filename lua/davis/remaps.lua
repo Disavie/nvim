@@ -61,17 +61,17 @@ vim.keymap.set("n", "<C-b><C-p>" , ":bp<CR>")
 
 --- open current word in a man page if we are in a c/cpp file
 vim.api.nvim_create_autocmd({'FileType'}, {
-    pattern = { 'c', 'cpp'},
+--    pattern = { 'c', 'cpp'},
     callback = function ()
     -- opens in vim split
     vim.keymap.set("n","gm", function()
-        local word = vim.fn.expand("<cWORD>")
+        local word = vim.fn.expand("<cword>")
             vim.cmd({cmd = "Man", args = {"3",word}})
         end)
     -- opens in new fg process
 
     vim.keymap.set("n","gM", function()
-        local word = vim.fn.expand("<cWORD>")
+        local word = vim.fn.expand("<cword>")
             print("Hello")
             vim.cmd("!man " .. word)
         end)
