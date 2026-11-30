@@ -1,4 +1,5 @@
 -- Bootstrap lazy.nvim
+-- 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"
@@ -24,17 +25,5 @@ require("lazy").setup({
   },
   -- automatically check for plugin updates
   checker = { enabled = false },
-})
-
-require('nvim-treesitter').install{ 'odin','cpp', 'python', 'c', 'lua', 'vim', 'vimdoc', 'query', 'markdown', 'markdown_inline' }
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern ={ 'odin','cpp', 'python', 'c', 'lua', 'vim', 'vimdoc', 'query', 'markdown', 'markdown_inline' }, 
-  callback = function()
-    vim.treesitter.start()                                    -- highlighting
-    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'     -- folds
-    --vim.wo.foldmethod = 'expr'
-    --vim.bo.indentexpr = 'v:lua.require"nvim-treesitter".indentexpr()' -- indentation
-  end,
 })
 

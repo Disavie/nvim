@@ -1,6 +1,23 @@
 -- ~/.config/nvim/lua/davis/plugins/colorschemes.lua
-local default_color = "gruvbox"
-local default_bg = "light"
+local default_color = "kanagawa"
+local default_bg = "dark"
+
+local transparent = false
+local saved = {}
+
+ToggleBG = function()
+  if not transparent then
+    for _, g in ipairs({ "Normal", "NormalNC" }) do
+      saved[g] = vim.api.nvim_get_hl(0, { name = g, link = false })
+      vim.cmd("highlight " .. g .. " guibg=NONE ctermbg=NONE")
+    end
+  else
+    for g, hl in pairs(saved) do
+      vim.api.nvim_set_hl(0, g, hl)
+    end
+  end
+  transparent = not transparent
+end
 
 ColorMyPencils = function(opts)
 
@@ -11,9 +28,8 @@ ColorMyPencils = function(opts)
 
     vim.o.background = bg
     vim.cmd.colorscheme(color)
-
+--[[
     vim.api.nvim_set_hl(0, "CursorLine", {  bold = true })
---[[   
     vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
     vim.api.nvim_set_hl(0, "Identifier", { bg = "none" })
@@ -23,9 +39,6 @@ ColorMyPencils = function(opts)
 end
 
 return {
-    {
-        "scottmckendry/cyberdream.nvim",
-    },
     {
     "catppuccin/nvim",
     },
@@ -45,9 +58,6 @@ return {
     },
     {
         "erikbackman/brightburn.vim",
-    },
-    {
-        "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000
     },
     {
         "ellisonleao/gruvbox.nvim",
@@ -113,15 +123,4 @@ return {
             })
         end
     },
-    {
-      "nlkli/ashki.nvim",
-      lazy = false,
-      priority = 1000,
-      config = function()
-        require("ashki").setup()
-        require("ashki").load()
-      end,
-    },
-
-
 }
