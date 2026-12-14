@@ -22,6 +22,7 @@ require("lazy").setup({
   spec = {
     -- import your plugins
     { import = "plugins" },
+    {"nvim-treesitter/nvim-treesitter", branch = 'master', lazy = false, build = ":TSUpdate"}
   },
   -- automatically check for plugin updates
   checker = { enabled = false },

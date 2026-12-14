@@ -51,3 +51,8 @@ vim.api.nvim_create_autocmd({'FileType'}, {
         end)
     end
 })
+vim.keymap.set("n", "<leader>cq", function()
+    vim.diagnostic.setqflist()
+end, { desc = "Diagnostics to quickfix" })
+vim.keymap.set("n", "<leader>cn", function() vim.cmd("cnext") end)
+vim.keymap.set("n", "<leader>cp", function() vim.cmd("cprev") end)
